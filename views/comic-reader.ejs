@@ -32,7 +32,7 @@
             aria-hidden="<%= i !== 0 ? 'true' : 'false' %>"
           >
             <img
-              src="/<%= panelPath %>"
+              src="/assets/<%= panelPath %>"
               alt="Episode <%= paddedNum %>, panel <%= i + 1 %>"
               class="panel-image"
               loading="<%= i === 0 ? 'eager' : 'lazy' %>"
@@ -134,7 +134,7 @@
     <div class="lightbox__stage" id="lightbox-stage">
       <% panels.forEach(function(panelPath, i) { %>
         <figure class="lightbox__panel<%= i === 0 ? ' lightbox__panel--active' : '' %>" data-panel-index="<%= i %>">
-          <img src="/<%= panelPath %>" alt="Episode <%= paddedNum %>, panel <%= i + 1 %> (fullscreen)" loading="lazy">
+          <img src="/assets/<%= panelPath %>" alt="Episode <%= paddedNum %>, panel <%= i + 1 %> (fullscreen)" loading="lazy">
         </figure>
       <% }); %>
     </div>
