@@ -1,6 +1,6 @@
 {
   "name": "the-fine-print-site",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "The Fine Print — web application",
   "main": "server.js",
   "scripts": {
