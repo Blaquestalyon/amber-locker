@@ -2,3 +2,9 @@ node_modules/
 .env
 *.log
 hero-lab/
+episodes/
+coherency-SNAPSHOT.md
+audit-*.md
+AUDIT-PROMPT.md
+build-state.md
+blueprint.md
