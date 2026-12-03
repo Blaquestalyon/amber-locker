@@ -1,0 +1,85 @@
+<% /* Shop item — §A.5 */ %>
+
+<div class="page-container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/shop" class="breadcrumb__link">The Gift Shop</a>
+    <span class="breadcrumb__sep" aria-hidden="true">›</span>
+    <span class="breadcrumb__current"><%= item.name %></span>
+  </nav>
+
+  <div class="shop-item-layout">
+
+    <!-- Image -->
+    <div class="shop-item-image">
+      <% if (item.image_path) { %>
+        <img src="<%= item.image_path %>" alt="<%= item.name %>" class="shop-item-image__img">
+      <% } else { %>
+        <div class="shop-item-image__placeholder" aria-hidden="true">✉</div>
+      <% } %>
+      <% if (item.stock_note) { %>
+        <div class="shop-item-stock-note">
+          <span class="chip chip--warning">Waiting on stock — orders queue</span>
+          <p><%= item.stock_note %></p>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Details + order form -->
+    <div class="shop-item-detail">
+      <span class="category-chip category-chip--<%= item.category %>"><%= item.category %></span>
+      <h1 class="shop-item-detail__title"><%= item.name %></h1>
+      <p class="shop-item-detail__price"><%= item.price_display %></p>
+      <% if (item.description) { %>
+        <p class="shop-item-detail__desc"><%= item.description %></p>
+      <% } %>
+
+      <!-- Order form -->
+      <div id="order-form-wrap">
+        <form
+          class="order-form"
+          id="order-form"
+          data-form="order"
+          data-item-slug="<%= item.slug %>"
+          novalidate
+        >
+          <input type="hidden" name="item_slugs[]" value="<%= item.slug %>">
+
+          <div class="form-field">
+            <label for="order-name" class="form-label">Your name</label>
+            <input type="text" id="order-name" name="requester_name" class="form-input" required maxlength="80" autocomplete="name">
+            <div class="form-error" id="order-name-error" role="alert"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="order-email" class="form-label">Email address</label>
+            <input type="email" id="order-email" name="requester_email" class="form-input" required autocomplete="email">
+            <div class="form-error" id="order-email-error" role="alert"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="order-notes" class="form-label">Notes <span class="form-label__optional">(optional)</span></label>
+            <textarea id="order-notes" name="notes" class="form-input form-input--textarea" maxlength="500" rows="3" placeholder="Delivery preferences, gift messages, special requests..."></textarea>
+            <div class="form-error" id="order-notes-error" role="alert"></div>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">Place order with the Department</button>
+          <div class="form-error form-error--global" id="order-global-error" role="alert"></div>
+        </form>
+      </div>
+
+      <!-- Confirmation state (hidden by default) -->
+      <div id="order-confirmation" class="order-confirmation" hidden aria-live="polite">
+        <div class="order-confirmation__envelope">✉</div>
+        <h2 class="order-confirmation__title">Order received. The Department will invoice you by owl.</h2>
+        <p class="order-confirmation__subline">No payment was taken online — you'll receive a manual invoice by email.</p>
+      </div>
+
+      <!-- Error/retry state (hidden by default) -->
+      <div id="order-error-state" class="order-error-state" hidden aria-live="polite">
+        <p class="order-error-state__text">The filing clerk dropped your order. It hasn't been charged, lost, or judged — try again.</p>
+        <button type="button" class="btn btn--primary" id="order-retry">Retry</button>
+      </div>
+
+    </div><!-- /shop-item-detail -->
+  </div><!-- /shop-item-layout -->
+</div>

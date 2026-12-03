@@ -1,0 +1,38 @@
+<h1>Orders</h1>
+
+<% if (locals.error) { %>
+  <div class="admin-alert admin-alert--error">Error: <%= error %></div>
+<% } %>
+
+<% if (orders && orders.length > 0) { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Items</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Notes</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% orders.forEach(function(order) { %>
+          <tr>
+            <td><code><%= order.id ? order.id.substring(0, 8) : '—' %>…</code></td>
+            <td><%= Array.isArray(order.item_slugs) ? order.item_slugs.join(', ') : order.item_slugs %></td>
+            <td><%= order.requester_name %></td>
+            <td><%= order.requester_email %></td>
+            <td><%= order.notes || '—' %></td>
+            <td><span class="admin-status admin-status--<%= order.status %>"><%= order.status %></span></td>
+            <td><%= order.created_at ? new Date(order.created_at).toLocaleDateString('en-GB') : '—' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <p class="admin-empty">No orders on file.</p>
+<% } %>

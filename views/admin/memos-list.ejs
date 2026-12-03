@@ -1,0 +1,32 @@
+<h1>Memos</h1>
+
+<div class="admin-actions">
+  <a href="/admin/memos/compose" class="btn btn--primary">Compose new memo</a>
+</div>
+
+<% if (memos && memos.length > 0) { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Issue</th>
+          <th>Subject</th>
+          <th>Date</th>
+          <th>Episode ref</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% memos.forEach(function(memo) { %>
+          <tr>
+            <td><%= String(memo.issue_no).padStart(3,'0') %></td>
+            <td><%= memo.subject %></td>
+            <td><%= memo.sent_date ? new Date(memo.sent_date).toLocaleDateString('en-GB') : '—' %></td>
+            <td><%= memo.episode_ref || '—' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <p class="admin-empty">No memos on file.</p>
+<% } %>

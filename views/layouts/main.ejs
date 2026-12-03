@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+
+  <!-- Self-hosted fonts (Rokkitt slab-serif + Source Serif 4 body) -->
+  <link rel="stylesheet" href="/fonts/rokkitt/600.css">
+  <link rel="stylesheet" href="/fonts/rokkitt/700.css">
+  <link rel="stylesheet" href="/fonts/source-serif-4/400.css">
+
+  <!-- Design tokens + main styles -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+
+  <%- style %>
+</head>
+<body>
+  <%- include('../partials/header') %>
+
+  <main id="main-content">
+    <%- body %>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <!-- Toast container -->
+  <div id="toast-container" aria-live="polite" role="status"></div>
+
+  <script src="/js/main.js"></script>
+  <%- script %>
+</body>
+</html>

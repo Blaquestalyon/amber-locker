@@ -1,0 +1,66 @@
+<% /* Comics archive — §A.2 */ %>
+
+<div class="page-container">
+  <div class="archive-header">
+    <h1 class="archive-header__title">Archive</h1>
+    <div class="archive-controls">
+      <!-- Sort toggle -->
+      <div class="sort-toggle" role="group" aria-label="Sort order">
+        <a href="/comics" class="sort-toggle__btn<%= sortOrder === 'newest' ? ' sort-toggle__btn--active' : '' %>" aria-current="<%= sortOrder === 'newest' ? 'true' : 'false' %>">Newest first</a>
+        <a href="/comics?sort=oldest" class="sort-toggle__btn<%= sortOrder === 'oldest' ? ' sort-toggle__btn--active' : '' %>" aria-current="<%= sortOrder === 'oldest' ? 'true' : 'false' %>">Oldest first</a>
+      </div>
+
+      <!-- Department filter (placeholder chips) -->
+      <div class="filter-chips" data-filter-group="department" role="group" aria-label="Filter by department">
+        <button class="filter-chip filter-chip--active" data-category="all">All</button>
+        <button class="filter-chip" data-category="accounts">Accounts</button>
+        <button class="filter-chip" data-category="celestial">Celestial</button>
+        <button class="filter-chip" data-category="interdimensional">Interdimensional</button>
+      </div>
+    </div>
+  </div>
+
+  <% if (episodes && episodes.length > 0) { %>
+    <div class="episode-grid" data-episodes>
+      <% episodes.forEach(function(ep) {
+        const paddedNum = String(ep.number).padStart(3, '0');
+        const panelSrc = ep.image_panels && ep.image_panels.length ? '/' + ep.image_panels[0] : null;
+        const pubDate = ep.pub_date ? new Date(ep.pub_date).toLocaleDateString('en-GB', {year:'numeric',month:'short',day:'numeric'}) : '';
+      %>
+        <article class="episode-card" data-category="accounts">
+          <a href="/comics/<%= ep.slug %>" class="episode-card__link" aria-label="Read <%= ep.title %>, Episode <%= paddedNum %>">
+            <div class="episode-card__thumb-wrap">
+              <div class="episode-tab">Ep. <%= paddedNum %></div>
+              <% if (panelSrc) { %>
+                <img
+                  src="<%= panelSrc %>"
+                  alt=""
+                  class="episode-card__thumb"
+                  loading="lazy"
+                  onerror="this.closest('.episode-card__thumb-wrap').classList.add('panel-missing')"
+                >
+              <% } %>
+              <div class="panel-skeleton" aria-hidden="true">
+                <span>Page being restored by the Department</span>
+              </div>
+            </div>
+            <div class="episode-card__body">
+              <h2 class="episode-card__title"><%= ep.title %></h2>
+              <% if (ep.hook_line) { %>
+                <p class="episode-card__hook"><%= ep.hook_line %></p>
+              <% } %>
+              <% if (pubDate) { %>
+                <time class="episode-card__date" datetime="<%= ep.pub_date %>"><%= pubDate %></time>
+              <% } %>
+            </div>
+          </a>
+        </article>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state" role="status">
+      <div class="empty-state__icon">📭</div>
+      <p class="empty-state__text">No episodes have been filed yet. The Department is working on it.</p>
+    </div>
+  <% } %>
+</div>

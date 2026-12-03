@@ -1,0 +1,74 @@
+<% /* Memo page — §A.7 */ %>
+
+<div class="memo-layout">
+
+  <!-- Left: signup panel -->
+  <aside class="memo-signup-panel" aria-label="Subscribe to the weekly memo">
+    <div class="memo-signup-panel__inner">
+      <div class="memo-signup-panel__icon" aria-hidden="true">✉</div>
+      <h1 class="memo-signup-panel__title">The Weekly Memo</h1>
+      <p class="memo-signup-panel__pitch">
+        The Department of Undelivered Correspondence files a memo weekly.<br>
+        Dispatches from Post Office No. 0½, delivered to your inbox.<br>
+        No tracking pixels. No upsells. Just properly filed correspondence.
+      </p>
+
+      <form class="subscribe-form" id="memo-subscribe-form" data-form="subscribe" novalidate>
+        <label for="memo-subscribe-email" class="sr-only">Email address</label>
+        <input
+          type="email"
+          id="memo-subscribe-email"
+          name="email"
+          class="subscribe-form__input"
+          placeholder="your@address.com"
+          required
+          autocomplete="email"
+        >
+        <button type="submit" class="btn btn--primary btn--full">File me for the weekly memo</button>
+        <div class="subscribe-form__message" role="alert" aria-live="polite"></div>
+      </form>
+
+      <p class="memo-signup-panel__spam-note">
+        Check spam, mark 'not spam' so the Department's memos arrive.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Right: memo archive -->
+  <section class="memo-archive" aria-label="Memo archive">
+    <h2 class="memo-archive__heading">Archive</h2>
+
+    <% if (memos && memos.length > 0) { %>
+      <ul class="memo-list">
+        <% memos.forEach(function(memo) {
+          const sentDate = memo.sent_date ? new Date(memo.sent_date).toLocaleDateString('en-GB', {year:'numeric',month:'long',day:'numeric'}) : '';
+        %>
+          <li class="memo-row">
+            <button
+              class="memo-row__trigger"
+              aria-expanded="false"
+              aria-controls="memo-body-<%= memo.issue_no %>"
+            >
+              <span class="memo-row__issue">Issue <%= String(memo.issue_no).padStart(3,'0') %></span>
+              <span class="memo-row__subject"><%= memo.subject %></span>
+              <% if (sentDate) { %>
+                <time class="memo-row__date" datetime="<%= memo.sent_date %>"><%= sentDate %></time>
+              <% } %>
+              <span class="memo-row__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="memo-row__body" id="memo-body-<%= memo.issue_no %>" hidden>
+              <div class="memo-row__content prose">
+                <%- memo.body_html %>
+              </div>
+            </div>
+          </li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <div class="empty-state">
+        <p class="empty-state__text">No memos have been issued yet — be among the first.</p>
+      </div>
+    <% } %>
+  </section>
+
+</div>

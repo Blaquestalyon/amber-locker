@@ -1,0 +1,45 @@
+<% /* Shop catalog — §A.5 */ %>
+
+<div class="page-container">
+  <h1 class="page-title">The Gift Shop</h1>
+
+  <!-- Category filter chips -->
+  <div class="filter-chips filter-chips--shop" role="group" aria-label="Filter by category">
+    <a href="/shop" class="filter-chip<%= !category ? ' filter-chip--active' : '' %>">All</a>
+    <a href="/shop?category=prints" class="filter-chip<%= category === 'prints' ? ' filter-chip--active' : '' %>">Prints</a>
+    <a href="/shop?category=desk" class="filter-chip<%= category === 'desk' ? ' filter-chip--active' : '' %>">Desk</a>
+    <a href="/shop?category=wearables" class="filter-chip<%= category === 'wearables' ? ' filter-chip--active' : '' %>">Wearables</a>
+    <a href="/shop?category=paper" class="filter-chip<%= category === 'paper' ? ' filter-chip--active' : '' %>">Paper</a>
+  </div>
+
+  <% if (items && items.length > 0) { %>
+    <div class="shop-grid">
+      <% items.forEach(function(item) { %>
+        <article class="shop-card">
+          <a href="/shop/<%= item.slug %>" class="shop-card__link" aria-label="<%= item.name %>">
+            <div class="shop-card__image-wrap" style="aspect-ratio: 4/5;">
+              <% if (item.image_path) { %>
+                <img src="<%= item.image_path %>" alt="<%= item.name %>" class="shop-card__image" loading="lazy">
+              <% } else { %>
+                <div class="shop-card__placeholder" aria-hidden="true">✉</div>
+              <% } %>
+              <% if (item.stock_note) { %>
+                <div class="shop-card__stock-badge">Waiting on stock — orders queue</div>
+              <% } %>
+            </div>
+            <div class="shop-card__body">
+              <span class="category-chip category-chip--<%= item.category %>"><%= item.category %></span>
+              <h2 class="shop-card__name"><%= item.name %></h2>
+              <p class="shop-card__price"><%= item.price_display %></p>
+            </div>
+          </a>
+        </article>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <div class="empty-state__icon">🏛</div>
+      <p class="empty-state__text">The gift shop is being audited. Back shortly.</p>
+    </div>
+  <% } %>
+</div>

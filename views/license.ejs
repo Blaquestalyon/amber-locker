@@ -1,0 +1,119 @@
+<% /* License page — §A.4 */ %>
+
+<div class="page-container page-container--narrow">
+
+  <h1 class="page-title">License</h1>
+
+  <!-- Plain-English license block -->
+  <section class="license-text" aria-label="License terms">
+    <h2 class="license-text__heading">In plain English</h2>
+    <p>The Fine Print comic strips are free to share, repost, and distribute — provided you include the credit line. That's it.</p>
+    <ul class="license-list">
+      <li><strong>Share freely:</strong> repost panels or full strips anywhere.</li>
+      <li><strong>Credit required:</strong> always include the attribution line below each episode.</li>
+      <li><strong>Non-commercial:</strong> don't sell prints or merchandise without written permission.</li>
+      <li><strong>No modification:</strong> please don't crop out the credit line or alter the artwork.</li>
+    </ul>
+
+    <h3 class="license-text__subheading">Credit line format</h3>
+    <div class="credit-line-example">
+      <code class="credit-line-example__code" id="generic-credit">Art from "The Fine Print" © 2026 The Fine Print. Free to share with attribution. See https://thefineprintcomic.com/license</code>
+      <button
+        class="btn btn--secondary credit-copy-btn"
+        data-copy-text='Art from "The Fine Print" © 2026 The Fine Print. Free to share with attribution. See https://thefineprintcomic.com/license'
+        aria-label="Copy generic credit line"
+      >Copy credit line</button>
+    </div>
+  </section>
+
+  <!-- Per-episode download list -->
+  <section class="license-episodes" aria-label="Episode download list">
+    <h2 class="license-episodes__heading">Episodes</h2>
+
+    <% if (episodes && episodes.length > 0) { %>
+      <ul class="license-episode-list">
+        <% episodes.forEach(function(ep) {
+          const paddedNum = String(ep.number).padStart(3, '0');
+          const panelSrc = ep.image_panels && ep.image_panels.length ? '/' + ep.image_panels[0] : null;
+          const creditText = `Art from "The Fine Print" Episode ${paddedNum}: ${ep.title} © 2026 The Fine Print. Free to share with attribution. See https://thefineprintcomic.com/license`;
+        %>
+          <li class="license-episode-item">
+            <div class="license-episode-item__thumb">
+              <% if (panelSrc) { %>
+                <img src="<%= panelSrc %>" alt="Episode <%= paddedNum %> panel 1" loading="lazy">
+              <% } else { %>
+                <div class="license-episode-item__thumb-placeholder">Ep.<%= paddedNum %></div>
+              <% } %>
+            </div>
+            <div class="license-episode-item__info">
+              <h3 class="license-episode-item__title">
+                <a href="/comics/<%= ep.slug %>">Episode <%= paddedNum %>: <%= ep.title %></a>
+              </h3>
+              <code class="license-episode-item__credit"><%= creditText %></code>
+            </div>
+            <div class="license-episode-item__actions">
+              <a href="/api/license/download/<%= ep.number %>" class="btn btn--secondary btn--sm" aria-label="Download episode <%= paddedNum %>">Download PNG</a>
+              <button
+                class="btn btn--secondary btn--sm credit-copy-btn"
+                data-copy-text="<%= creditText.replace(/"/g, '&quot;') %>"
+                aria-label="Copy credit line for episode <%= paddedNum %>"
+              >Copy credit</button>
+            </div>
+          </li>
+        <% }); %>
+      </ul>
+    <% } else { %>
+      <div class="empty-state">
+        <p class="empty-state__text">No episodes have been filed yet. The Department is working on it.</p>
+      </div>
+    <% } %>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="license-faq" aria-label="License FAQ">
+    <h2 class="license-faq__heading">Frequently Asked Questions</h2>
+
+    <div class="accordion">
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false" aria-controls="faq-1">
+          Can I print and frame a strip?
+          <span class="accordion__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion__panel" id="faq-1" hidden>
+          <p>For personal use, yes. Print it, frame it, enjoy it. Just don't sell it. If you're a shop or gallery wanting to sell framed prints, write to us first.</p>
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false" aria-controls="faq-2">
+          Can I use a panel in a newsletter or blog?
+          <span class="accordion__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion__panel" id="faq-2" hidden>
+          <p>Yes. Include the credit line, link back to this site, and you're good. The Department encourages the spread of properly filed correspondence.</p>
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false" aria-controls="faq-3">
+          Can I translate the strips?
+          <span class="accordion__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion__panel" id="faq-3" hidden>
+          <p>Fan translations are welcome provided they're non-commercial and clearly marked as fan work. Official licensed translations require a separate arrangement — write to us.</p>
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false" aria-controls="faq-4">
+          What counts as "commercial"?
+          <span class="accordion__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion__panel" id="faq-4" hidden>
+          <p>If you are charging money for something that includes The Fine Print art — a product, a service, an event — that's commercial use. Personal sharing, editorial coverage, fan sites, and educational use are non-commercial. When in doubt, write to us: <a href="mailto:memo@smbpowerapps.com">memo@smbpowerapps.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

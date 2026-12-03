@@ -1,0 +1,26 @@
+<% /* 404 / Error page */ %>
+
+<div class="error-page">
+  <div class="error-page__inner">
+    <div class="error-page__stamp">
+      <div class="error-page__stamp-inner">
+        <span class="error-page__stamp-text">RETURN<br>TO<br>SENDER</span>
+      </div>
+    </div>
+
+    <% if (locals.episodeNotFound) { %>
+      <h1 class="error-page__title">RETURN TO SENDER</h1>
+      <p class="error-page__message">No such episode on file.</p>
+    <% } else { %>
+      <h1 class="error-page__title">Page Not Found</h1>
+      <p class="error-page__message"><%= locals.message || 'This page was lost in transit. Department of Lost Pages notified.' %></p>
+    <% } %>
+
+    <div class="error-page__actions">
+      <a href="/" class="btn btn--primary">Return to the Post Office</a>
+      <a href="/comics" class="btn btn--secondary">Browse the archive</a>
+    </div>
+
+    <p class="error-page__dept">— Department of Lost Pages, Post Office No. 0½</p>
+  </div>
+</div>

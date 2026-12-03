@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body class="admin-layout">
+  <header class="admin-header">
+    <div class="admin-header__inner">
+      <span class="admin-header__logo">The Fine Print — Admin</span>
+      <nav class="admin-nav">
+        <a href="/admin/orders">Orders</a>
+        <a href="/admin/subscribers">Subscribers</a>
+        <a href="/admin/memos">Memos</a>
+        <a href="/" target="_blank">View Site</a>
+      </nav>
+    </div>
+  </header>
+  <main class="admin-main">
+    <%- body %>
+  </main>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<h1>Compose Memo</h1>
+
+<% if (locals.sent) { %>
+  <div class="admin-alert admin-alert--success">Memo sent successfully to all active subscribers.</div>
+<% } %>
+
+<% if (locals.spooled) { %>
+  <div class="admin-alert admin-alert--warning">
+    Resend delivery failed — memo spooled to /tmp/fp-memo-spool/. Check the spool and retry manually.
+    <% if (locals.resendError) { %><br><code><%= resendError %></code><% } %>
+  </div>
+<% } %>
+
+<% if (locals.insertError) { %>
+  <div class="admin-alert admin-alert--error">DB insert failed: <%= insertError %></div>
+<% } %>
+
+<% if (locals.preview) { %>
+  <div class="admin-preview">
+    <h2>Dry-run preview</h2>
+    <p><strong>Subject:</strong> <%= preview.subject %></p>
+    <div class="admin-preview__body prose"><%- preview.body_html %></div>
+    <a href="/admin/memos/compose" class="btn btn--secondary">Back to compose</a>
+  </div>
+  <hr>
+<% } %>
+
+<% if (!locals.sent) { %>
+<form class="admin-form" method="POST" action="/admin/memos">
+  <div class="form-field">
+    <label for="issue_no" class="form-label">Issue number</label>
+    <input type="number" id="issue_no" name="issue_no" class="form-input" value="<%= locals.values && values.issue_no || '' %>" required min="0">
+    <% if (locals.errors && errors.issue_no) { %><div class="form-error"><%= errors.issue_no %></div><% } %>
+  </div>
+
+  <div class="form-field">
+    <label for="subject" class="form-label">Subject</label>
+    <input type="text" id="subject" name="subject" class="form-input" value="<%= locals.values && values.subject || '' %>" required maxlength="200">
+    <% if (locals.errors && errors.subject) { %><div class="form-error"><%= errors.subject %></div><% } %>
+  </div>
+
+  <div class="form-field">
+    <label for="body_md" class="form-label">Body (Markdown)</label>
+    <textarea id="body_md" name="body_md" class="form-input form-input--textarea" rows="12" required><%= locals.values && values.body_md || '' %></textarea>
+    <% if (locals.errors && errors.body_md) { %><div class="form-error"><%= errors.body_md %></div><% } %>
+  </div>
+
+  <div class="form-field">
+    <label for="episode_ref" class="form-label">Episode reference <span class="form-label__optional">(optional)</span></label>
+    <input type="number" id="episode_ref" name="episode_ref" class="form-input" value="<%= locals.values && values.episode_ref || '' %>" min="1">
+    <% if (locals.errors && errors.episode_ref) { %><div class="form-error"><%= errors.episode_ref %></div><% } %>
+  </div>
+
+  <div class="form-field form-field--check">
+    <label>
+      <input type="checkbox" name="dry_run" value="1" <%= locals.values && values.dry_run ? 'checked' : '' %>>
+      Dry-run (preview only — do not send)
+    </label>
+  </div>
+
+  <div class="admin-form__actions">
+    <button type="submit" class="btn btn--primary">Send memo</button>
+    <a href="/admin/memos" class="btn btn--secondary">Cancel</a>
+  </div>
+</form>
+<% } %>

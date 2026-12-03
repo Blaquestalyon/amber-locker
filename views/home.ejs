@@ -1,0 +1,113 @@
+<% /* Home page — §A.1 */ %>
+
+<!-- Masthead band -->
+<section class="masthead-band" aria-label="The Fine Print masthead">
+  <div class="masthead-band__dome">
+    <div class="star-map-dome"></div>
+  </div>
+  <div class="masthead-band__content">
+    <h1 class="masthead-band__title">The Fine Print</h1>
+    <p class="masthead-band__tagline">A comic strip about Post Office No. 0½ and the accountant who keeps its books.</p>
+  </div>
+</section>
+
+<div class="home-layout">
+
+  <!-- Latest strip -->
+  <section class="home-latest" aria-label="Latest episode">
+    <% if (latestEpisode) { %>
+      <div class="latest-strip-card">
+        <div class="episode-tab">
+          Ep. <%= String(latestEpisode.number).padStart(3, '0') %>
+        </div>
+        <% if (latestEpisode.image_panels && latestEpisode.image_panels.length > 0) { %>
+          <a href="/comics/<%= latestEpisode.slug %>" class="latest-strip-card__image-link" aria-label="Read <%= latestEpisode.title %>">
+            <img
+              src="/<%= latestEpisode.image_panels[0] %>"
+              alt="Panel 1 of <%= latestEpisode.title %>"
+              class="latest-strip-card__image"
+              onerror="this.closest('.latest-strip-card__image-link').classList.add('panel-missing'); this.style.display='none'"
+              loading="lazy"
+            >
+            <div class="panel-skeleton panel-skeleton--strip" aria-hidden="true">
+              <span>Page being restored by the Department</span>
+            </div>
+          </a>
+        <% } %>
+        <div class="latest-strip-card__meta">
+          <h2 class="latest-strip-card__title">
+            <a href="/comics/<%= latestEpisode.slug %>"><%= latestEpisode.title %></a>
+          </h2>
+          <% if (latestEpisode.hook_line) { %>
+            <p class="latest-strip-card__hook"><%= latestEpisode.hook_line %></p>
+          <% } %>
+          <div class="latest-strip-card__actions">
+            <a href="/comics/<%= latestEpisode.slug %>" class="btn btn--primary">Read Episode <%= String(latestEpisode.number).padStart(3, '0') %></a>
+            <a href="/comics/special-delivery" class="btn btn--secondary">Start from Episode 001</a>
+          </div>
+        </div>
+      </div>
+    <% } else { %>
+      <!-- Empty / pre-launch state -->
+      <div class="home-empty">
+        <div class="home-empty__envelope">✉</div>
+        <p class="home-empty__text">The first memo is in the mail.</p>
+      </div>
+    <% } %>
+  </section>
+
+  <!-- Subscribe form -->
+  <section class="home-subscribe" aria-label="Subscribe to the weekly memo">
+    <div class="subscribe-block">
+      <h2 class="subscribe-block__title">Get the weekly memo</h2>
+      <p class="subscribe-block__pitch">The Department files a memo weekly. No tracking, no fuss — just dispatches from Post Office No. 0½.</p>
+      <form class="subscribe-form" id="home-subscribe-form" data-form="subscribe" novalidate>
+        <div class="subscribe-form__row">
+          <label for="subscribe-email-home" class="sr-only">Email address</label>
+          <input
+            type="email"
+            id="subscribe-email-home"
+            name="email"
+            class="subscribe-form__input"
+            placeholder="your@address.com"
+            required
+            autocomplete="email"
+          >
+          <button type="submit" class="btn btn--primary subscribe-form__btn">Get the weekly memo</button>
+        </div>
+        <div class="subscribe-form__message" role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Featured merch carousel -->
+  <% if (featuredMerch && featuredMerch.length > 0) { %>
+    <section class="home-merch" aria-label="Featured items from the gift shop">
+      <h2 class="home-merch__heading">From the Gift Shop</h2>
+      <div class="merch-carousel" role="list">
+        <% featuredMerch.forEach(function(item) { %>
+          <article class="merch-card" role="listitem">
+            <a href="/shop/<%= item.slug %>" class="merch-card__link">
+              <div class="merch-card__image-wrap">
+                <% if (item.image_path) { %>
+                  <img src="<%= item.image_path %>" alt="<%= item.name %>" class="merch-card__image" loading="lazy">
+                <% } else { %>
+                  <div class="merch-card__placeholder" aria-hidden="true">✉</div>
+                <% } %>
+              </div>
+              <div class="merch-card__body">
+                <span class="category-chip category-chip--<%= item.category %>"><%= item.category %></span>
+                <h3 class="merch-card__name"><%= item.name %></h3>
+                <p class="merch-card__price"><%= item.price_display %></p>
+              </div>
+            </a>
+          </article>
+        <% }); %>
+      </div>
+      <div class="home-merch__cta">
+        <a href="/shop" class="btn btn--secondary">Visit the Gift Shop</a>
+      </div>
+    </section>
+  <% } %>
+
+</div>

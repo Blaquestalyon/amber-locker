@@ -1,0 +1,154 @@
+<% /* Comic reader — §A.3 */
+  const panels = episode.image_panels || [];
+  const paddedNum = String(episode.number).padStart(3, '0');
+  const pubDate = episode.pub_date ? new Date(episode.pub_date).toLocaleDateString('en-GB', {year:'numeric',month:'long',day:'numeric'}) : '';
+%>
+
+<div class="reader-layout">
+
+  <div class="reader-column">
+
+    <!-- Episode header -->
+    <div class="reader-header">
+      <div class="episode-tab episode-tab--reader">Ep. <%= paddedNum %></div>
+      <h1 class="reader-title"><%= episode.title %></h1>
+      <% if (episode.timeline_label) { %>
+        <p class="reader-timeline"><em><%= episode.timeline_label %></em></p>
+      <% } %>
+      <% if (pubDate) { %>
+        <time class="reader-date" datetime="<%= episode.pub_date %>"><%= pubDate %></time>
+      <% } %>
+    </div>
+
+    <!-- Panel viewer -->
+    <div class="panel-viewer" data-panel-count="<%= panels.length %>" data-current-panel="0">
+
+      <!-- Panel display area -->
+      <div class="panel-stage" id="panel-stage">
+        <% panels.forEach(function(panelPath, i) { %>
+          <figure
+            class="panel-frame<%= i === 0 ? ' panel-frame--active' : '' %>"
+            data-panel-index="<%= i %>"
+            aria-hidden="<%= i !== 0 ? 'true' : 'false' %>"
+          >
+            <img
+              src="/<%= panelPath %>"
+              alt="Episode <%= paddedNum %>, panel <%= i + 1 %>"
+              class="panel-image"
+              loading="<%= i === 0 ? 'eager' : 'lazy' %>"
+              onerror="this.closest('.panel-frame').classList.add('panel-missing')"
+            >
+            <div class="panel-skeleton panel-skeleton--reader" role="img" aria-label="Page being restored by the Department">
+              <span>Page being restored by the Department</span>
+            </div>
+          </figure>
+        <% }); %>
+      </div>
+
+      <!-- Panel navigation -->
+      <div class="panel-nav" role="navigation" aria-label="Panel navigation">
+        <button
+          class="panel-nav__btn panel-nav__btn--prev"
+          id="panel-prev"
+          aria-label="Previous panel"
+          disabled
+        >&#8592;</button>
+
+        <div class="panel-dots" role="tablist" aria-label="Jump to panel">
+          <% panels.forEach(function(_, i) { %>
+            <button
+              class="panel-dot<%= i === 0 ? ' panel-dot--active' : '' %>"
+              role="tab"
+              aria-selected="<%= i === 0 ? 'true' : 'false' %>"
+              aria-label="Panel <%= i + 1 %>"
+              data-panel="<%= i %>"
+            ></button>
+          <% }); %>
+        </div>
+
+        <button
+          class="panel-nav__btn panel-nav__btn--next"
+          id="panel-next"
+          aria-label="Next panel"
+          <%= panels.length <= 1 ? 'disabled' : '' %>
+        >&#8594;</button>
+      </div>
+
+      <!-- Click to open lightbox -->
+      <p class="panel-lightbox-hint" aria-hidden="true">Click panel to view fullscreen</p>
+    </div>
+
+    <!-- Episode notes -->
+    <% if (episode.synopsis) { %>
+      <div class="reader-notes">
+        <h2 class="reader-notes__heading">Filed under:</h2>
+        <p class="reader-notes__text"><%= episode.synopsis %></p>
+      </div>
+    <% } %>
+
+    <!-- Prev/Next navigation -->
+    <nav class="reader-episode-nav" aria-label="Episode navigation">
+      <div class="reader-episode-nav__prev">
+        <% if (prevEpisode) { %>
+          <a href="/comics/<%= prevEpisode.slug %>" class="btn btn--secondary">
+            ← Ep. <%= String(prevEpisode.number).padStart(3,'0') %>: <%= prevEpisode.title %>
+          </a>
+        <% } %>
+      </div>
+      <div class="reader-episode-nav__next">
+        <% if (nextEpisode) { %>
+          <a href="/comics/<%= nextEpisode.slug %>" class="btn btn--secondary">
+            Ep. <%= String(nextEpisode.number).padStart(3,'0') %>: <%= nextEpisode.title %> →
+          </a>
+        <% } else { %>
+          <span class="btn btn--secondary btn--inert" aria-disabled="true">You're caught up</span>
+        <% } %>
+      </div>
+    </nav>
+
+  </div><!-- /reader-column -->
+
+  <!-- Sticky license CTA -->
+  <aside class="reader-sidebar" aria-label="License this episode">
+    <a href="/license" class="btn btn--primary reader-sidebar__cta">License this episode →</a>
+    <p class="reader-sidebar__note">Free to share with attribution.</p>
+  </aside>
+
+</div><!-- /reader-layout -->
+
+<!-- Lightbox -->
+<div
+  class="lightbox"
+  id="lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Episode panel fullscreen view"
+  aria-hidden="true"
+  tabindex="-1"
+>
+  <button class="lightbox__close" id="lightbox-close" aria-label="Close fullscreen view">×</button>
+
+  <div class="lightbox__content">
+    <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous panel">&#8592;</button>
+
+    <div class="lightbox__stage" id="lightbox-stage">
+      <% panels.forEach(function(panelPath, i) { %>
+        <figure class="lightbox__panel<%= i === 0 ? ' lightbox__panel--active' : '' %>" data-panel-index="<%= i %>">
+          <img src="/<%= panelPath %>" alt="Episode <%= paddedNum %>, panel <%= i + 1 %> (fullscreen)" loading="lazy">
+        </figure>
+      <% }); %>
+    </div>
+
+    <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next panel">&#8594;</button>
+  </div>
+
+  <div class="lightbox__counter" aria-live="polite">
+    Panel <span id="lightbox-current">1</span> of <%= panels.length %>
+  </div>
+</div>
+<div class="lightbox__backdrop" id="lightbox-backdrop" aria-hidden="true"></div>
+
+<script>
+  // Pass panel data to main.js
+  window.FP_PANELS = <%- JSON.stringify(panels.map((p, i) => ({ index: i, src: '/' + p }))) %>;
+</script>

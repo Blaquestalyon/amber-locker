@@ -1,0 +1,40 @@
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/" class="site-header__wordmark" aria-label="The Fine Print — Home">
+      <span class="wordmark-text">The Fine Print</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/comics" class="site-nav__link<%= page === 'comics' ? ' site-nav__link--active' : '' %>">Comics</a>
+      <a href="/shop" class="site-nav__link<%= page === 'shop' ? ' site-nav__link--active' : '' %>">Shop</a>
+      <a href="/license" class="site-nav__link<%= page === 'license' ? ' site-nav__link--active' : '' %>">License</a>
+      <a href="/memo" class="site-nav__link<%= page === 'memo' ? ' site-nav__link--active' : '' %>">Memo</a>
+      <a href="/about" class="site-nav__link<%= page === 'about' ? ' site-nav__link--active' : '' %>">About</a>
+    </nav>
+
+    <button
+      class="hamburger"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+      data-action="toggle-nav"
+    >
+      <span class="hamburger__bar"></span>
+      <span class="hamburger__bar"></span>
+      <span class="hamburger__bar"></span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+    <button class="mobile-drawer__close" aria-label="Close navigation" data-action="toggle-nav">×</button>
+    <nav class="mobile-drawer__nav">
+      <a href="/comics" class="mobile-drawer__link">Comics</a>
+      <a href="/shop" class="mobile-drawer__link">Shop</a>
+      <a href="/license" class="mobile-drawer__link">License</a>
+      <a href="/memo" class="mobile-drawer__link">Memo</a>
+      <a href="/about" class="mobile-drawer__link">About</a>
+    </nav>
+  </div>
+  <div class="mobile-drawer__overlay" aria-hidden="true" data-action="toggle-nav"></div>
+</header>

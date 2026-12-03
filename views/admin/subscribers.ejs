@@ -1,0 +1,32 @@
+<h1>Subscribers</h1>
+
+<% if (locals.error) { %>
+  <div class="admin-alert admin-alert--error">Error: <%= error %></div>
+<% } %>
+
+<p class="admin-count"><%= subscribers ? subscribers.length : 0 %> active subscriber(s).</p>
+
+<% if (subscribers && subscribers.length > 0) { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Subscribed</th>
+          <th>Confirmed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% subscribers.forEach(function(sub) { %>
+          <tr>
+            <td><%= sub.email %></td>
+            <td><%= sub.subscribed_at ? new Date(sub.subscribed_at).toLocaleDateString('en-GB') : '—' %></td>
+            <td><%= sub.confirmed ? '✓' : '—' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <p class="admin-empty">No active subscribers.</p>
+<% } %>
